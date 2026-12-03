@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-class Button extends StatelessWidget {
-  const Button({super.key, required this.icon, required this.onPressed});
+class ButtonWithIcon extends StatelessWidget {
+  const ButtonWithIcon({super.key, required this.icon, required this.onPressed});
   final IconData icon;
   final void Function() onPressed;
 

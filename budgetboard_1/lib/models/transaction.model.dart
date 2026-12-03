@@ -33,9 +33,30 @@ class Transaction {
   }
 }
 
+class TransactionSave {
+  final String amount;
+  final String? category;
+  final DateTime? date;
+  final String comment;
+  final TransactionType type;
+
+  const TransactionSave({
+    required this.amount,
+    required this.category,
+    required this.date,
+    required this.comment,
+    required this.type
+  });
+}
+
 enum TransactionType {
   income,
   expense,
+}
+
+enum TransactionFormType {
+  edit,
+  create,
 }
 
 const baseUrl = 'http://10.0.2.2:8000';

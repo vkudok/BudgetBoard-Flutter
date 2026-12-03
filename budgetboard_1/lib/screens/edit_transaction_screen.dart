@@ -1,0 +1,18 @@
+import 'package:budgetboard_1/models/transaction.model.dart';
+import 'package:budgetboard_1/widgets/transactions/transaction_form.dart';
+import 'package:material_ui/material_ui.dart';
+
+class EditTransactionScreen extends StatelessWidget {
+  const EditTransactionScreen({super.key});
+
+  void onSave(TransactionSave info) {}
+
+  @override
+  Widget build(BuildContext context) {
+    return TransactionForm(
+      title: 'Редактировать',
+      type: TransactionFormType.edit,
+      onSave: onSave
+    );
+  }
+}

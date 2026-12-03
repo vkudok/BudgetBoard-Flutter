@@ -2,7 +2,8 @@ import 'package:budgetboard_1/models/transaction.model.dart';
 import 'package:budgetboard_1/screens/create_transaction_screen.dart';
 import 'package:budgetboard_1/services/transaction.service.dart';
 import 'package:budgetboard_1/state/transactions_store.dart';
-import 'package:budgetboard_1/widgets/button.dart';
+import 'package:budgetboard_1/widgets/button_with_icon.dart';
+import 'package:budgetboard_1/widgets/content_surface.dart';
 import 'package:budgetboard_1/widgets/grid.dart';
 import 'package:budgetboard_1/widgets/header.dart';
 import 'package:budgetboard_1/widgets/logo.dart';
@@ -53,7 +54,9 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    
     final store = context.watch<TransactionsStore>();
+
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(color: Color(0xFF10232D)),
@@ -69,7 +72,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Header(title: 'Операции'),
-                      Button(icon: Icons.add, onPressed: onPressed),
+                      ButtonWithIcon(icon: Icons.add, onPressed: onPressed),
                     ],
                   ),
                   Padding(
@@ -142,11 +145,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
               ),
             ),
             Expanded(
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Color(0xFFF7F7F4),
-                  borderRadius: BorderRadius.circular(16),
-                ),
+              child: ContentSurface(
                 child: GridWidget(
                   transactionData: getFilteredTransactions(
                     store.transactionData,

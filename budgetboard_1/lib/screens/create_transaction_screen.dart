@@ -1,40 +1,23 @@
-import 'package:budgetboard_1/widgets/button.dart';
-import 'package:budgetboard_1/widgets/header.dart';
+import 'package:budgetboard_1/models/transaction.model.dart';
+import 'package:budgetboard_1/state/transactions_store.dart';
+import 'package:budgetboard_1/widgets/transactions/transaction_form.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:budgetboard_1/widgets/logo.dart';
+import 'package:provider/provider.dart';
 
 class CreateTransactionScreen extends StatelessWidget {
   const CreateTransactionScreen({super.key});
 
+  void onSave(BuildContext context, TransactionSave info) {
+    context.read<TransactionsStore>().createTransaction(info);
+    Navigator.pop(context);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        decoration: BoxDecoration(color: Color(0xFF10232D)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              decoration: BoxDecoration(color: Color(0xFF10232D)),
-              child: Column(
-                children: [
-                  Logo(),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Button(
-                        icon: Icons.arrow_back,
-                        onPressed: () => {Navigator.pop(context)},
-                      ),
-                      Header(title: 'Новая операция'),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
+    return TransactionForm(
+      title: 'Новая операция',
+      type: TransactionFormType.create,
+      onSave: (info) => onSave(context, info),
     );
   }
 }

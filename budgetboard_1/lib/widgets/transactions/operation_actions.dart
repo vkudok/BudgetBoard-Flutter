@@ -1,4 +1,5 @@
 import 'package:budgetboard_1/models/transaction.model.dart';
+import 'package:budgetboard_1/screens/edit_transaction_screen.dart';
 import 'package:budgetboard_1/services/transaction.service.dart';
 import 'package:budgetboard_1/state/transactions_store.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,7 +10,12 @@ class OperationActions extends StatelessWidget {
   final Transaction transaction;
   final transactionService = TransactionService();
 
-  void onEdit() {}
+  void onEdit(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const EditTransactionScreen()),
+    );
+  }
 
   void onDelete(String transactionId, BuildContext context) {
     context.read<TransactionsStore>().deleteTransaction(transactionId);
@@ -22,7 +28,7 @@ class OperationActions extends StatelessWidget {
       onSelected: (value) {
         switch (value) {
           case 'edit':
-            onEdit();
+            onEdit(context);
             break;
           case 'delete':
             onDelete(transaction.id, context);

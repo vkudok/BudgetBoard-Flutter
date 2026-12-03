@@ -14,7 +14,7 @@ class TransactionsStore extends ChangeNotifier {
       debugPrint('Ошибка загрузки: $err');
     }
   }
-  
+
   Future<void> deleteTransaction(String transactionId) async {
     try {
       await transactionService.deleteTransaction(transactionId);
@@ -24,4 +24,14 @@ class TransactionsStore extends ChangeNotifier {
     }
   }
 
+  Future<void> createTransaction(
+    TransactionSave data
+  ) async {
+    try {
+      await transactionService.createTransaction(data);
+      getTransctions();
+    } catch (err) {
+      debugPrint('Ошибка удаления: $err');
+    }
+  }
 }
