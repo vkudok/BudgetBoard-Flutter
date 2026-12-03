@@ -15,7 +15,7 @@ class TransactionForm extends StatefulWidget {
   final String title;
   Transaction? transaction;
   final TransactionFormType type;
-  final void Function(TransactionSave) onSave;
+  final Future<void> Function(TransactionSave) onSave;
 
   @override
   State<TransactionForm> createState() => _TransactionFormState();
@@ -26,8 +26,17 @@ class _TransactionFormState extends State<TransactionForm> {
   final commentController = TextEditingController();
   String? selectedCategory;
   DateTime? selectedDate = DateTime.now();
+  bool isSaving = false;
 
-  void onPressed() {
+  @override
+  void dispose() {
+    amountController.dispose();
+    commentController.dispose();
+    super.dispose();
+  }
+
+  Future<void> onPressed() async {
+    setState(() => isSaving = true);
     final info = TransactionSave(
       amount: amountController.text,
       category: selectedCategory,
@@ -37,14 +46,19 @@ class _TransactionFormState extends State<TransactionForm> {
       type: TransactionType.income
     );
 
-    widget.onSave(info);
+    try {
+      await widget.onSave(info);
+    } finally {
+      if (mounted) setState(() => isSaving = false);
+    }
   }
 
   @override
   void initState() {
     super.initState();
     
-    // if(widget.type == TransactionFormType.edit) {
+    if(widget.type == TransactionFormType.edit) {
+    }
     //   selectedCategory = widget.transaction?.category;
     //   selectedDate = widget.transaction?.date;
     // }
@@ -141,7 +155,7 @@ class _TransactionFormState extends State<TransactionForm> {
                         SizedBox(
                           width: double.infinity,
                           child: FilledButton(
-                            onPressed: onPressed,
+                            onPressed: isSaving ? null : onPressed,
                             style: FilledButton.styleFrom(
                               backgroundColor: const Color(0xFFB2EA42),
                               foregroundColor: const Color(0xFF101A14),

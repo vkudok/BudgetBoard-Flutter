@@ -31,7 +31,9 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
   void initState() {
     super.initState();
 
-    context.read<TransactionsStore>().getTransctions();
+    context.read<TransactionsStore>().getTransctions().catchError((Object error) {
+      debugPrint('Ошибка загрузки: $error');
+    });
   }
 
   void onPressed() {

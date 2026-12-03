@@ -8,11 +8,11 @@ class TransactionService {
   Future<List<Transaction>> getTransactions() async {
     final response = await http.get(Uri.parse('$baseUrl/transactions'));
 
-    final jsonList = jsonDecode(response.body) as List<dynamic>;
-
     if (response.statusCode != 200) {
       throw Exception('Не удалось получить данные');
     }
+
+    final jsonList = jsonDecode(response.body) as List<dynamic>;
 
     return jsonList
         .map((item) => Transaction.fromJson(item as Map<String, dynamic>))

@@ -7,9 +7,24 @@ import 'package:provider/provider.dart';
 class CreateTransactionScreen extends StatelessWidget {
   const CreateTransactionScreen({super.key});
 
-  void onSave(BuildContext context, TransactionSave info) {
-    context.read<TransactionsStore>().createTransaction(info);
-    Navigator.pop(context);
+  Future<void> onSave(BuildContext context, TransactionSave info) async {
+    try {
+      await context.read<TransactionsStore>().createTransaction(info);
+      if (!context.mounted) return;
+      Navigator.pop(context);
+    } on TransactionsRefreshException {
+      if (!context.mounted) return;
+      final messenger = ScaffoldMessenger.of(context);
+      Navigator.pop(context);
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Операция создана, но обновить список не удалось')),
+      );
+    } catch (error) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Не удалось создать операцию: $error')),
+      );
+    }
   }
 
   @override

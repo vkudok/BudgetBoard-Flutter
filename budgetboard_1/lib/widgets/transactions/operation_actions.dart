@@ -13,12 +13,24 @@ class OperationActions extends StatelessWidget {
   void onEdit(BuildContext context) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => const EditTransactionScreen()),
+      MaterialPageRoute(builder: (context) => EditTransactionScreen(transaction: transaction)),
     );
   }
 
-  void onDelete(String transactionId, BuildContext context) {
-    context.read<TransactionsStore>().deleteTransaction(transactionId);
+  Future<void> onDelete(String transactionId, BuildContext context) async {
+    try {
+      await context.read<TransactionsStore>().deleteTransaction(transactionId);
+    } on TransactionsRefreshException {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Операция удалена, но обновить список не удалось')),
+      );
+    } catch (error) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Не удалось удалить операцию: $error')),
+      );
+    }
   }
 
   @override
