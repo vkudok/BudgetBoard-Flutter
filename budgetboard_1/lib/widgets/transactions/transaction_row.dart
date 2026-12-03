@@ -1,6 +1,6 @@
 import 'package:budgetboard_1/models/transaction.model.dart';
 import 'package:budgetboard_1/widgets/transactions/transaction_icon.dart';
-import 'package:budgetboard_1/widgets/transactions/operation_actions.dart';
+import 'package:budgetboard_1/widgets/transactions/transaction_operation_actions.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -70,7 +70,7 @@ class TransactionRow extends StatelessWidget {
                       : '+$amount ₽',
                 ),
 
-                OperationActions(transaction: transaction),
+                TransactionOperationActions(transaction: transaction),
               ],
             ),
           ),

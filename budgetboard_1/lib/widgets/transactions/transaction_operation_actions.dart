@@ -5,8 +5,8 @@ import 'package:budgetboard_1/state/transactions_store.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-class OperationActions extends StatelessWidget {
-  OperationActions({super.key, required this.transaction});
+class TransactionOperationActions extends StatelessWidget {
+  TransactionOperationActions({super.key, required this.transaction});
   final Transaction transaction;
   final transactionService = TransactionService();
 
