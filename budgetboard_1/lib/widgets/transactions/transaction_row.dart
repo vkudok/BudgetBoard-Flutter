@@ -1,10 +1,11 @@
 import 'package:budgetboard_1/models/transaction.model.dart';
-import 'package:budgetboard_1/widgets/icon.dart';
+import 'package:budgetboard_1/widgets/transactions/transaction_icon.dart';
+import 'package:budgetboard_1/widgets/transactions/operation_actions.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-class TransactionTile extends StatelessWidget {
-  const TransactionTile({super.key, required this.transaction});
+class TransactionRow extends StatelessWidget {
+  const TransactionRow({super.key, required this.transaction});
   final Transaction transaction;
 
   @override
@@ -27,7 +28,7 @@ class TransactionTile extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                IconWidget(type: transaction.type),
+                TransactionIconWidget(type: transaction.type),
                 Expanded(
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 12),
@@ -68,6 +69,8 @@ class TransactionTile extends StatelessWidget {
                       ? '-$amount ₽'
                       : '+$amount ₽',
                 ),
+
+                OperationActions(transaction: transaction),
               ],
             ),
           ),

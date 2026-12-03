@@ -2,8 +2,8 @@ import 'package:budgetboard_1/models/transaction.model.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
-class IconWidget extends StatelessWidget {
-  const IconWidget({super.key, required this.type});
+class TransactionIconWidget extends StatelessWidget {
+  const TransactionIconWidget({super.key, required this.type});
 
   final TransactionType type;
 

@@ -1,10 +1,13 @@
 import 'package:budgetboard_1/models/transaction.model.dart';
+import 'package:budgetboard_1/screens/create_transaction_screen.dart';
 import 'package:budgetboard_1/services/transaction.service.dart';
+import 'package:budgetboard_1/state/transactions_store.dart';
 import 'package:budgetboard_1/widgets/button.dart';
 import 'package:budgetboard_1/widgets/grid.dart';
 import 'package:budgetboard_1/widgets/header.dart';
 import 'package:budgetboard_1/widgets/logo.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class TransactionsScreen extends StatefulWidget {
   const TransactionsScreen({super.key});
@@ -14,7 +17,6 @@ class TransactionsScreen extends StatefulWidget {
 }
 
 class _TransactionsScreenState extends State<TransactionsScreen> {
-  List<Transaction> transactionData = [];
   String selectedFilter = 'Все';
   static const filterTypes = <String, TransactionType?>{
     'Все': null,
@@ -28,18 +30,14 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
   void initState() {
     super.initState();
 
-    getTransctions();
+    context.read<TransactionsStore>().getTransctions();
   }
 
-  Future<void> getTransctions() async {
-    final data = await transactionService.getTransactions();
-
-    if (!mounted) return;
-
-    setState(() {
-      transactionData.clear();
-      transactionData.addAll(data);
-    });
+  void onPressed() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const CreateTransactionScreen()),
+    );
   }
 
   List<Transaction> getFilteredTransactions(
@@ -48,11 +46,14 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
   ) {
     final selectedType = filterTypes[selectedFilter];
     if (selectedType == null) return transactions;
-    return transactions.where((transaction) => transaction.type == selectedType).toList();
+    return transactions
+        .where((transaction) => transaction.type == selectedType)
+        .toList();
   }
 
   @override
   Widget build(BuildContext context) {
+    final store = context.watch<TransactionsStore>();
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(color: Color(0xFF10232D)),
@@ -68,7 +69,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Header(title: 'Операции'),
-                      Button(icon: Icons.add),
+                      Button(icon: Icons.add, onPressed: onPressed),
                     ],
                   ),
                   Padding(
@@ -105,27 +106,32 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                         for (final filter in filterTypes.keys)
                           Expanded(
                             child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 4),
-                              child: ChoiceChip(
-                              label: Center(child: Text(filter)),
-                              selected: selectedFilter == filter,
-                              onSelected: (_) {
-                                setState(() {
-                                  selectedFilter = filter;
-                                });
-                              },
-                              showCheckmark: false,
-                              selectedColor: const Color(0xFFCCFF4D),
-                              backgroundColor: const Color(0xFF263943),
-                              labelStyle: TextStyle(
-                                color: selectedFilter == filter
-                                    ? const Color(0xFF10232D)
-                                    : Colors.white,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4,
                               ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              side: BorderSide.none,
+                              child: Material(
+                                color: const Color(0xFF10232D),
+                                child: ChoiceChip(
+                                  label: Center(child: Text(filter)),
+                                  selected: selectedFilter == filter,
+                                  onSelected: (_) {
+                                    setState(() {
+                                      selectedFilter = filter;
+                                    });
+                                  },
+                                  showCheckmark: false,
+                                  selectedColor: const Color(0xFFCCFF4D),
+                                  backgroundColor: const Color(0xFF263943),
+                                  labelStyle: TextStyle(
+                                    color: selectedFilter == filter
+                                        ? const Color(0xFF10232D)
+                                        : Colors.white,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(20),
+                                  ),
+                                  side: BorderSide.none,
+                                ),
                               ),
                             ),
                           ),
@@ -141,7 +147,12 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                   color: Color(0xFFF7F7F4),
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: GridWidget(transactionData: getFilteredTransactions(transactionData, selectedFilter)),
+                child: GridWidget(
+                  transactionData: getFilteredTransactions(
+                    store.transactionData,
+                    selectedFilter,
+                  ),
+                ),
               ),
             ),
           ],

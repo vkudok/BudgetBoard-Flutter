@@ -1,6 +1,6 @@
 import 'package:budgetboard_1/models/transaction.model.dart';
-import 'package:budgetboard_1/widgets/transaction_tile.dart';
-import 'package:budgetboard_1/widgets/transaction_date_header.dart';
+import 'package:budgetboard_1/widgets/transactions/transaction_row.dart';
+import 'package:budgetboard_1/widgets/transactions/transaction_date_header.dart';
 import 'package:flutter/material.dart';
 
 class GridWidget extends StatelessWidget {
@@ -22,6 +22,8 @@ class GridWidget extends StatelessWidget {
       transactionsForDay.add(transaction);
     }
 
+
+
     final days = transactionsByDay.keys.toList()
       ..sort((a, b) => b.compareTo(a));
 
@@ -37,7 +39,7 @@ class GridWidget extends StatelessWidget {
             children: [
               TransactionDateHeader(day: day),
               for (final transaction in transactions)
-                TransactionTile(transaction: transaction),
+                TransactionRow(transaction: transaction),
             ],
           );
         },
